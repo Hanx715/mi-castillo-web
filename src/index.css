@@ -1,0 +1,139 @@
+:root {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: #050505;
+  color: white;
+  /* Variables para fácil ajuste */
+  --game-border-color: #5a5a5a;
+  --torch-color: rgba(255, 160, 60, 0.6); 
+}
+
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #020202;
+  /* Grid de fondo sutil detrás de la niebla */
+  background-image: 
+    linear-gradient(#111 1px, transparent 1px),
+    linear-gradient(90deg, #111 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* --- CAPA DE NIEBLA --- */
+.fog-layer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 200%; /* Doble ancho para animar desplazamiento */
+  height: 100%;
+  background-size: cover;
+  opacity: 0.3;
+  z-index: 0;
+  pointer-events: none;
+  animation: moveFog 60s linear infinite;
+}
+.fog-layer-2 {
+  opacity: 0.2;
+  animation: moveFog 45s linear infinite reverse; /* Se mueve al otro lado */
+}
+@keyframes moveFog {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* --- CAPA DE VIÑETA --- */
+.vignette-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  /* Gradiente radial: transparente al centro, negro en esquinas */
+  background: radial-gradient(circle at center, transparent 50%, rgba(0,0,0,0.9) 100%);
+  pointer-events: none; /* Permite hacer click a través de ella */
+  z-index: 100; /* Encima de todo */
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.main-viewport {
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* Centrado total */
+  position: relative;
+}
+
+.rpg-stage {
+  width: 90vw; /* Ocupa 90% del ancho de pantalla */
+  max-width: 1400px; /* Pero no te pases en monitores ultra-wide */
+  height: 85vh; /* Ocupa 85% del alto de pantalla */
+  display: flex;
+  flex-direction: column;
+  z-index: 10; /* Encima de la niebla */
+}
+
+/* --- MARCO DEL JUEGO (RESPONSIVE + ANTORCHA) --- */
+.game-frame {
+  flex-grow: 1; /* Ocupa todo el espacio disponible arriba */
+  width: 100%;
+  border: 4px solid var(--game-border-color);
+  border-bottom: none;
+  background: black;
+  position: relative;
+  overflow: hidden;
+  /* Animación de Antorcha */
+  animation: torchFlicker 4s infinite alternate;
+}
+
+/* Efecto de luz temblorosa en el borde */
+@keyframes torchFlicker {
+  0%   { box-shadow: 0 0 15px rgba(255, 100, 50, 0.2); border-color: #554433; }
+  25%  { box-shadow: 0 0 25px rgba(255, 120, 50, 0.4); border-color: #775533; }
+  50%  { box-shadow: 0 0 20px rgba(255, 100, 50, 0.3); border-color: #664433; }
+  75%  { box-shadow: 0 0 35px rgba(255, 140, 60, 0.5); border-color: #886644; }
+  100% { box-shadow: 0 0 18px rgba(255, 100, 50, 0.25); border-color: #554433; }
+}
+
+/* --- CAJA DE TEXTO (RESPONSIVE) --- */
+.dialogue-box {
+  width: 100%;
+  height: 25%; /* Altura proporcional */
+  min-height: 120px;
+  max-height: 200px;
+  background-color: #000;
+  border: 4px solid var(--game-border-color);
+  border-top: 4px solid #fff; /* Línea divisoria clara */
+  padding: 1vw; /* Padding relativo */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* RETRATO */
+.portrait-container {
+  height: 80%; /* Altura basada en la caja de texto */
+  aspect-ratio: 1/1; /* Mantiene el cuadrado siempre */
+  border: 2px solid #333;
+  background: #111;
+  flex-shrink: 0;
+}
+
+.pixel-portrait {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+/* TEXTO */
+.text-container {
+  flex-grow: 1;
+  overflow-y: auto; /* Scroll si el texto es muy largo */
+}
+
+.typing-text {
+  margin: 0;
+  font-size: clamp(14px, 1.5vw, 24px); /* El tamaño de letra cambia según la pantalla! */
+  line-height: 1.5;
+  color: #eee;
+  text-shadow: 2px 2px 0px #000;
+}
